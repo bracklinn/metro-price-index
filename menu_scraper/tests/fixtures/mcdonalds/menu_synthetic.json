@@ -1,0 +1,19 @@
+{
+  "schema": "menu_scraper.menu/1",
+  "_synthetic": "SYNTHETIC test menu. Prices are invented test values, not real McDonald's prices.",
+  "store_id": "SYN-1001",
+  "captured_at": "2025-03-01T15:00:00Z",
+  "channel": "pickup",
+  "tax_inclusive": false,
+  "delivery_markup": false,
+  "currency": "USD",
+  "items": [
+    {"name": "Double Big Mac®", "price": 7.89, "category": "Burgers"},
+    {"name": "Big Mac®", "price": 5.99, "category": "Burgers"},
+    {"name": "Big Mac® Meal", "price": 9.99, "category": "Meals"},
+    {"name": "Big Mac Sauce", "price": 0.50, "category": "Extras"},
+    {"name": "Quarter Pounder® with Cheese", "price": 6.49, "category": "Burgers"},
+    {"name": "McChicken®", "price": 2.79, "category": "Chicken"},
+    {"name": "Medium French Fries", "price": 3.29, "category": "Sides"}
+  ]
+}

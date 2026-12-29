@@ -1,0 +1,22 @@
+Ideas for web scraping:
+Concrete ideas:
+Big Mac (McDonald's)
+Bread, 1 lb ground beef (Walmart)
+1 gallon milk (Walmart, USDA AMS)
+Ibuprofen, paper towels (CVS, Walmart)
+Latte (Starbucks)
+
+Ideas worth exploring:
+1 gallon gas (Google maps displays rates? Maybe other comparison tools?)
+Lumber (Home Depot?)
+Utility price per kWh (local utility?)
+Water rate (local utility?)
+Home insurance rate (online comparison tools?)
+Car insurance rate (online comparison tools?)
+Health insurance premium (online comparison tools? healthcare.gov?)
+Pair of shoes (Walmart, some standardized shoe)
+Bedframe and/or mattress (Ikea)?
+Medium pizza (Dominos?)
+Local college tuition? (state school in-state vs out-of-state vs private?)
+Health procedures; eg hip replacement, MRI, c-section (Online comparison tools, eg Panopticare; Patient Rights Advocate has more but requires manually downloaded CSVs)
+Pharmaceuticals; eg insulin, penicilin (Patient Rights Advocate has more but requires manually downloaded CSVs)

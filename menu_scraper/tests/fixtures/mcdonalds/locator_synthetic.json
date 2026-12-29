@@ -1,0 +1,30 @@
+{
+  "_synthetic": "SYNTHETIC FIXTURE shaped like the public store-locator JSON as recalled (UNVERIFIED). Not a real capture. All ids/addresses invented.",
+  "status": "success",
+  "count": 4,
+  "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-87.6310, 41.8810]},
+     "properties": {"name": "McDonald's", "addressLine1": "100 Example St", "addressLine3": "Exampleville",
+                    "addressLine4": "United States", "subDivision": "IL", "postcode": "60601",
+                    "customAddress": "100 Example St, Exampleville, IL 60601",
+                    "identifiers": {"storeIdentifier": [
+                       {"identifierType": "SiteIdType", "identifierValue": "SYN-SITE-1"},
+                       {"identifierType": "NatlStrNumber", "identifierValue": "SYN-1001"}]},
+                    "openStatusText": "Open until 11:00 PM", "filterType": ["DRIVETHRU", "WIFI"],
+                    "distanceMiles": 0.09}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-87.6200, 41.8900]},
+     "properties": {"name": "McDonald's", "addressLine1": "200 Sample Ave", "addressLine3": "Exampleville",
+                    "subDivision": "IL", "postcode": "60602",
+                    "identifiers": {"storeIdentifier": [{"identifierType": "NatlStrNumber", "identifierValue": "SYN-1002"}]},
+                    "openStatusText": "Closed", "filterType": ["DRIVETHRU"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-87.6500, 41.8700]},
+     "properties": {"name": "McDonald's", "addressLine1": "300 Test Blvd", "addressLine3": "Exampleville",
+                    "subDivision": "IL", "postcode": "60603",
+                    "identifiers": {"storeIdentifier": [{"identifierType": "NatlStrNumber", "identifierValue": "SYN-1003"}]},
+                    "openStatusText": "Open 24 hours"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-87.9000, 42.3000]},
+     "properties": {"name": "McDonald's", "addressLine1": "9 Far Rd", "addressLine3": "Farville",
+                    "subDivision": "IL", "postcode": "60099",
+                    "identifiers": {"storeIdentifier": [{"identifierType": "NatlStrNumber", "identifierValue": "SYN-9999"}]}}}
+  ]
+}

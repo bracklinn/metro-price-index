@@ -1,0 +1,10 @@
+{"version": 0.6, "generator": "SYNTHETIC (shaped like Overpass API output)",
+ "elements": [
+  {"type": "node", "id": 111, "lat": 41.8812, "lon": -87.6312,
+   "tags": {"amenity": "fast_food", "name": "McDonald's", "brand:wikidata": "Q38076", "addr:housenumber": "100",
+            "addr:street": "Example St", "addr:city": "Exampleville", "addr:state": "IL", "addr:postcode": "60601",
+            "drive_through": "yes"}},
+  {"type": "way", "id": 222, "center": {"lat": 41.8705, "lon": -87.6498},
+   "tags": {"amenity": "fast_food", "name": "McDonald's", "brand:wikidata": "Q38076"}},
+  {"type": "node", "id": 333, "lat": 0.0, "lon": 0.0, "tags": {"amenity": "fast_food", "name": "bad coords"}}
+ ]}

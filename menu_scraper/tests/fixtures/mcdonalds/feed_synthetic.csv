@@ -1,0 +1,6 @@
+store_id,store_name,store_address,store_lat,store_lon,item_name,price,currency,channel,tax_inclusive,includes_delivery_markup,captured_at_utc,source_url,evidence_file,notes,query_id,query_city,query_lat,query_lon
+SYN-1001,McDonald's (synthetic),100 Example St,41.8810,-87.6310,Big Mac,5.99,USD,pickup,no,no,2025-01-10T16:00:00Z,,,hand-entered synthetic row,exv-001,Exampleville,41.8800,-87.6300
+SYN-1001,McDonald's (synthetic),100 Example St,41.8810,-87.6310,Double Big Mac,7.89,USD,pickup,no,no,2025-01-10T16:00:00Z,,,,exv-001,Exampleville,41.8800,-87.6300
+SYN-1001,McDonald's (synthetic),100 Example St,41.8810,-87.6310,Big Mac,6.29,USD,pickup,no,no,2025-04-10T16:00:00Z,,,price rose (synthetic),exv-001,Exampleville,41.8800,-87.6300
+SYN-1003,McDonald's (synthetic),300 Test Blvd,41.8700,-87.6500,Big Mac,5.49,USD,pickup,no,no,2025-01-11T16:00:00Z,,,,exv-002,Exampleville,41.8690,-87.6490
+SYN-1003,McDonald's (synthetic),300 Test Blvd,41.8700,-87.6500,Big Mac,5.59,USD,pickup,no,no,2025-04-11T16:00:00Z,,,,exv-002,Exampleville,41.8690,-87.6490

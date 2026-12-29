@@ -1,0 +1,4 @@
+store_id,name,address,lat,lon,city,state,postal_code
+SYN-1003,McDonald's (synthetic),300 Test Blvd,41.8700,-87.6500,Exampleville,IL,60603
+SYN-1001,McDonald's (synthetic),100 Example St,41.8810,-87.6310,Exampleville,IL,60601
+SYN-9999,McDonald's (synthetic),9 Far Rd,42.3000,-87.9000,Farville,IL,60099

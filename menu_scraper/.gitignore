@@ -1,0 +1,5 @@
+# fetched/derived data: raw responses, HTTP cache, SQLite DB, logs (may be large; contain third-party pages)
+data/
+__pycache__/
+*.pyc
+.pytest_cache/

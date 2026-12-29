@@ -1,0 +1,12 @@
+{
+  "schema": "menu_scraper.menu/1",
+  "_synthetic": "SYNTHETIC: the same item listed twice with different prices (e.g. featured vs menu).",
+  "store_id": "SYN-1001",
+  "captured_at": "2025-03-01T15:00:00Z",
+  "channel": "pickup",
+  "tax_inclusive": false,
+  "items": [
+    {"name": "Big Mac", "price": 5.99, "category": "Burgers"},
+    {"name": "Big Mac", "price": 4.99, "category": "Deals"}
+  ]
+}

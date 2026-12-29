@@ -1,0 +1,14 @@
+# menu_scraper: the framework itself needs ONLY the Python standard library (Python >= 3.9;
+# developed and tested on 3.13).  HTTP uses urllib; HTML/JSON-LD parsing uses html.parser/json.
+#
+# --- tests -----------------------------------------------------------------
+pytest>=7
+
+# --- optional ----------------------------------------------------------------
+# JavaScript-rendering fetcher (menu_scraper.browser.BrowserFetcher). Heavy: downloads a browser.
+# Not installed in the development sandbox, so that code path is unit-tested with a stub only.
+#   pip install playwright && playwright install chromium
+# playwright>=1.40
+#
+# Analysis of exported CSVs (not imported by the framework):
+# pandas>=1.5

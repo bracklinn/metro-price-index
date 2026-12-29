@@ -1,0 +1,16 @@
+# SYNTHETIC robots.txt written to exercise the parser. NOT McDonald's real robots.txt.
+User-agent: *
+Disallow: /private/
+Disallow: /*?session=
+Disallow: /api/$
+Allow: /private/public-report.html
+Crawl-delay: 10
+
+User-agent: MenuPriceResearchBot
+Disallow: /menu-internal/
+Allow: /
+
+User-agent: googlebot
+Disallow:
+
+Sitemap: https://example.invalid/sitemap.xml

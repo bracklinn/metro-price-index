@@ -1,0 +1,179 @@
+City index sanity checks, run 2026-12-28 17:08 
+Cities: Chicago, IL; Dallas, TX; Houston, TX; Los Angeles, CA; Miami, FL; New York, NY; Phoenix, AZ; San Francisco, CA 
+
+Data coverage (first/last month per series); common sample end: 2026-11 
+                                    series      first       last
+            PCE price index (BEA U20404-M) 1959-01-01 2026-11-01
+   PCE nominal expenditures (BEA U20405-M) 1959-01-01 2026-11-01
+ Zillow ZORI sfrcondomfr SA, United States 2015-01-01 2026-11-01
+           Zillow ZHVI (SA), United States 2000-03-01 2026-11-01
+
+Per-city coverage:
+      method              city first_adjustment last_adjustment first_12m_change last_12m_change n_interpolated
+ pce_weights       Chicago, IL       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights        Dallas, TX       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights       Houston, TX       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights   Los Angeles, CA       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights         Miami, FL       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights      New York, NY       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights       Phoenix, AZ       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+ pce_weights San Francisco, CA       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression       Chicago, IL       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression        Dallas, TX       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression       Houston, TX       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression   Los Angeles, CA       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression         Miami, FL       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression      New York, NY       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression       Phoenix, AZ       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+  regression San Francisco, CA       2015-02-01      2026-11-01       2016-01-01      2026-11-01              0
+
+====================================================================================================
+(1) Shelter weights (nominal expenditure share of total PCE, percent)
+====================================================================================================
+       date tenant_rent owner_occ core_shelter_used housing_line153 housing_plus_accommodations
+ 2000-01-01        3.41      11.4              14.8            15.0                        15.8
+ 2010-01-01        3.52      12.5              16.0            16.2                        17.1
+ 2015-01-01        3.63      11.5              15.1            15.3                        16.4
+ 2019-12-01        3.59      11.6              15.2            15.3                        16.5
+ 2023-12-01        3.71      12.0              15.7            15.8                        16.8
+ 2026-11-01        3.59      11.9              15.4            15.6                        16.6
+
+Identity checks (max abs gap, $ millions annual rate; BEA rounding):
+ max_abs_gap_housing_vs_parts max_abs_gap_total_vs_goods_services
+                            2                                   1
+
+Core shelter used (tenant rent + owner-occupied) ranged 14.8% to 18.6% of PCE over 2015-2026; one-seventh = 14.3%, one-sixth = 16.7%.
+Weight-timing test (goods + services partition reproducing PCE inflation, 2000+):
+ weight_type mean_abs_error_pp max_abs_error_pp   n
+      lagged          0.000811           0.0109 323
+     average          0.000907           0.0162 323
+     current          0.001157           0.0308 323
+
+====================================================================================================
+(2) National control: city = 'United States' must get a zero adjustment
+====================================================================================================
+      method max_abs_adj_m max_abs_city_minus_pce_12m max_abs_index_gap
+ pce_weights             0                   8.88e-14          1.99e-13
+  regression             0                   8.88e-14          1.99e-13
+PASS: adjustment is zero to machine precision.
+
+====================================================================================================
+(3) PCE 12-month inflation vs FRED PCEPI_PC1 (fredgraph.csv)
+====================================================================================================
+ n_overlap      first       last fred_last_obs bea_last_obs max_abs_diff_before_recent max_abs_diff_last6m mean_abs_diff_all corr last_overlap_bea last_overlap_fred
+       802 1960-01-01 2026-10-01    2026-10-01   2026-11-01                      5e-06              0.0548          0.000129    1              3.9              3.84
+PASS: identical to FRED PCEPI_PC1 (max abs diff 0.00000 pp) for all months except the last 6, where the BEA file (newer vintage) differs by up to 0.055 pp.
+
+====================================================================================================
+(4) Size of 12-month city adjustments (pp of 12-month inflation; city minus national PCE)
+====================================================================================================
+      method owner_source              city   n   min    p5  mean  p95  max latest share_abs_gt_2pp
+ pce_weights         zhvi       Chicago, IL 131 -0.88 -0.82 -0.11 0.56 0.60   0.55             0.00
+ pce_weights         zhvi        Dallas, TX 131 -0.60 -0.58 -0.01 0.69 0.85  -0.41             0.00
+ pce_weights         zhvi       Houston, TX 131 -0.47 -0.44 -0.25 0.13 0.21  -0.44             0.00
+ pce_weights         zhvi   Los Angeles, CA 131 -0.81 -0.55 -0.02 0.59 0.74  -0.03             0.00
+ pce_weights         zhvi         Miami, FL 131 -0.67 -0.60  0.14 1.19 1.30   0.00             0.00
+ pce_weights         zhvi      New York, NY 131 -1.09 -0.93 -0.13 0.53 0.59   0.46             0.00
+ pce_weights         zhvi       Phoenix, AZ 131 -1.32 -1.00  0.13 1.45 1.64  -0.31             0.00
+ pce_weights         zhvi San Francisco, CA 131 -1.78 -1.31 -0.25 0.61 1.06   0.68             0.00
+ pce_weights         zori       Chicago, IL 131 -0.93 -0.77 -0.06 0.56 0.60   0.26             0.00
+ pce_weights         zori        Dallas, TX 131 -0.56 -0.53 -0.11 0.19 0.28  -0.29             0.00
+ pce_weights         zori       Houston, TX 131 -0.61 -0.58 -0.31 0.01 0.04  -0.44             0.00
+ pce_weights         zori   Los Angeles, CA 131 -0.48 -0.37 -0.03 0.32 0.34  -0.12             0.00
+ pce_weights         zori         Miami, FL 131 -0.31 -0.26  0.11 1.70 1.91  -0.15             0.00
+ pce_weights         zori      New York, NY 131 -1.95 -1.63 -0.12 0.62 0.81   0.21             0.00
+ pce_weights         zori       Phoenix, AZ 131 -0.82 -0.71  0.15 1.25 1.68  -0.23             0.00
+ pce_weights         zori San Francisco, CA 131 -1.85 -1.57 -0.23 0.80 1.43   1.43             0.00
+  regression         zori       Chicago, IL 131 -1.08 -0.90 -0.07 0.66 0.70   0.31             0.00
+  regression         zori        Dallas, TX 131 -0.65 -0.61 -0.13 0.22 0.32  -0.34             0.00
+  regression         zori       Houston, TX 131 -0.70 -0.67 -0.35 0.01 0.05  -0.51             0.00
+  regression         zori   Los Angeles, CA 131 -0.56 -0.43 -0.04 0.37 0.40  -0.14             0.00
+  regression         zori         Miami, FL 131 -0.37 -0.30  0.13 1.98 2.22  -0.17             0.05
+  regression         zori      New York, NY 131 -2.26 -1.89 -0.13 0.72 0.94   0.24             0.05
+  regression         zori       Phoenix, AZ 131 -0.95 -0.82  0.18 1.45 1.95  -0.26             0.00
+  regression         zori San Francisco, CA 131 -2.14 -1.82 -0.27 0.93 1.66   1.66             0.04
+
+Wider universe (the 25 largest metros, all months):
+      method owner_source n_cities   p01   p05 median  p95  p99 max_abs
+ pce_weights         zhvi       25 -1.05 -0.73  -0.07 0.71 1.18    1.78
+ pce_weights         zori       25 -1.26 -0.61  -0.06 0.58 1.35    1.95
+  regression         zori       25 -1.46 -0.70  -0.07 0.67 1.57    2.26
+PASS (ZORI owner proxy): adjustments are within a few points everywhere.
+
+====================================================================================================
+(5) Method B national regression
+====================================================================================================
+  spec pooled   n        term estimate se_ols se_hac  t_hac t_hac_vs_1   p_hac    r2                        flag
+ level   TRUE 323 (Intercept)    0.051  0.024  0.024  2.180         NA 3.0e-02 0.257                            
+ level   TRUE 323      pi_lag    0.475  0.049  0.076  6.279         NA 1.1e-09 0.257                            
+ level   TRUE 323   c_shelter    1.160  0.530  0.429  2.706      0.374 7.2e-03 0.257                            
+  diff   TRUE 323 (Intercept)    0.094  0.014  0.019  4.952         NA 1.2e-06 0.249                            
+  diff   TRUE 323      pi_lag    0.496  0.048  0.073  6.774         NA 6.0e-11 0.249                            
+  diff   TRUE 323  dc_shelter    1.163  0.976  0.843  1.380      0.194 1.7e-01 0.249 not significant (|t_HAC|<2)
+ level  FALSE 323 (Intercept)    0.063  0.024  0.022  2.789         NA 5.6e-03 0.265                            
+ level  FALSE 323      pi_lag    0.476  0.049  0.074  6.410         NA 5.2e-10 0.265                            
+ level  FALSE 323      c_rent   -7.727  4.679  4.260 -1.814     -2.049 7.1e-02 0.265       WRONG SIGN (negative)
+ level  FALSE 323     c_owner    3.698  1.428  1.303  2.837      2.070 4.8e-03 0.265                            
+  diff  FALSE 323 (Intercept)    0.094  0.014  0.019  4.972         NA 1.1e-06 0.249                            
+  diff  FALSE 323      pi_lag    0.495  0.049  0.073  6.768         NA 6.3e-11 0.249                            
+  diff  FALSE 323     dc_rent    2.003  4.344  4.390  0.456      0.229 6.5e-01 0.249 not significant (|t_HAC|<2)
+  diff  FALSE 323    dc_owner    0.972  1.373  1.466  0.663     -0.019 5.1e-01 0.249 not significant (|t_HAC|<2)
+
+Window sensitivity of the pooled level-spec shelter coefficient:
+ window_start   n   rho beta_shelter se_hac    r2
+      1990-01 443 0.455         1.36  0.385 0.242
+      2000-01 323 0.475         1.16  0.429 0.257
+      2010-01 203 0.498         1.39  0.519 0.328
+      2015-01 143 0.504         1.37  0.691 0.327
+
+Correlation of national monthly rent and owner-occupied contributions (reg window):
+  corr(c_rent, c_owner) = 0.89 ; corr(infl_rent, infl_owner) = 0.88
+
+====================================================================================================
+(6) Extra: national rent cross-check vs BLS New Tenant Rent Index (4-quarter log changes, %)
+====================================================================================================
+Sample: first 2016Q1; last 2025Q1; n 37 
+Means (%):
+  ntr atrr zori_4q bea_rent_4q
+ 3.74 3.69    4.95        4.26
+Correlations:
+             ntr atrr zori_4q bea_rent_4q
+ntr         1.00 0.45    0.95        0.12
+atrr        0.45 1.00    0.42        0.92
+zori_4q     0.95 0.42    1.00        0.07
+bea_rent_4q 0.12 0.92    0.07        1.00
+
+====================================================================================================
+(7) Timing: do Zillow 12-month changes lead the BEA shelter components? (national, 2016+)
+====================================================================================================
+ zillow       bea corr_lag0 best_lag_months corr_at_best_lag
+   zori  bea_rent      0.15              13             0.90
+   zori bea_owner      0.15              13             0.83
+   zhvi bea_owner     -0.14              18             0.80
+   zhvi  bea_rent     -0.11              17             0.87
+best_lag_months = k maximising corr(BEA change at t, Zillow change at t-k). Method A/B use k = 0 (no lag).
+
+====================================================================================================
+Latest month, 12-month % change by city and variant (adjustment = city minus national PCE, pp)
+====================================================================================================
+              city A avg weights A default A owner=ZHVI A zillow lag 12m B +lag term B default B diff spec B separate betas
+       Chicago, IL          0.26      0.26         0.55             0.55        0.65      0.31       -0.07             0.27
+        Dallas, TX         -0.29     -0.29        -0.41            -0.34       -0.65     -0.34        0.01            -0.30
+       Houston, TX         -0.44     -0.44        -0.44            -0.34       -0.95     -0.51       -0.02            -0.45
+   Los Angeles, CA         -0.12     -0.12        -0.03             0.04       -0.28     -0.14        0.00            -0.13
+         Miami, FL         -0.15     -0.15         0.00            -0.24       -0.32     -0.17        0.00            -0.15
+      New York, NY          0.21      0.21         0.46             0.46        0.49      0.24       -0.04             0.21
+       Phoenix, AZ         -0.23     -0.23        -0.31            -0.48       -0.53     -0.26        0.03            -0.23
+ San Francisco, CA          1.43      1.43         0.68             0.57        3.04      1.66        0.15             1.48
+
+Latest national PCE 12-month inflation: 3.75% in 2026-11 
+
+Method B regression used by the default run:
+# A tibble: 3 × 7
+  term        estimate se_ols se_hac t_ols t_hac         p_hac
+  <chr>          <dbl>  <dbl>  <dbl> <dbl> <dbl>         <dbl>
+1 (Intercept)   0.0513 0.0239 0.0235  2.15  2.18 0.0300       
+2 pi_lag        0.475  0.0492 0.0756  9.65  6.28 0.00000000111
+3 c_shelter     1.16   0.530  0.429   2.19  2.71 0.00717      
+  spec pooled   n      start        end        r2    adj_r2     sigma hac_lag weight_type
+ level   TRUE 323 2000-01-01 2026-11-01 0.2567953 0.2521503 0.1877855       3      lagged

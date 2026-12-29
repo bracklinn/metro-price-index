@@ -1,0 +1,13 @@
+{
+  "schema": "menu_scraper.menu/1",
+  "_synthetic": "SYNTHETIC: a menu where the plain Big Mac is missing and only look-alikes are present.",
+  "store_id": "SYN-1001",
+  "captured_at": "2025-03-01T15:00:00Z",
+  "channel": "pickup",
+  "tax_inclusive": false,
+  "items": [
+    {"name": "Double Big Mac", "price": 7.89},
+    {"name": "Big Mac Meal", "price": 9.99},
+    {"name": "Bacon Big Mac", "price": 6.99}
+  ]
+}

@@ -1,0 +1,17 @@
+method,city,first_adjustment,last_adjustment,first_12m_change,last_12m_change,n_interpolated
+pce_weights,"Chicago, IL",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"Dallas, TX",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"Houston, TX",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"Los Angeles, CA",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"Miami, FL",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"New York, NY",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"Phoenix, AZ",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+pce_weights,"San Francisco, CA",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Chicago, IL",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Dallas, TX",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Houston, TX",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Los Angeles, CA",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Miami, FL",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"New York, NY",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"Phoenix, AZ",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
+regression,"San Francisco, CA",2015-02-01,2026-11-01,2016-01-01,2026-11-01,0
