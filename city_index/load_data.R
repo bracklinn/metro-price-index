@@ -110,12 +110,17 @@ zillow_monthly_changes <- function(long, region_ids, max_gap = 3) {
 }
 
 # ---- Bundle ----------------------------------------------------------------------------------
-# Reads all inputs for a given configuration. `data_dir` holds pce.xlsx and the Zillow csv files.
-load_inputs <- function(data_dir, zori_type = "sfrcondomfr", zori_sa = TRUE, zhvi_file = ZHVI_FILE, pce_file = "pce.xlsx") {
+# Reads all inputs for a given configuration. `data_dir` (default: <repo root>/data) holds pce.xlsx and the Zillow csv files.
+load_inputs <- function(data_dir = default_data_dir(), zori_type = "sfrcondomfr", zori_sa = TRUE, zhvi_file = ZHVI_FILE, pce_file = "pce.xlsx") {
+  paths <- file.path(data_dir, c(pce_file, zori_file_name(zori_type, zori_sa), zhvi_file))
+  if (any(!file.exists(paths)))
+    stop("Input file(s) not found:\n  ", paste(paths[!file.exists(paths)], collapse = "\n  "),
+         "\ndata_dir is '", data_dir, "'. The inputs live in the repository's data/ folder; point to a different folder with ",
+         "data_dir = ... (R), --data-dir (command line) or options(city_index.data_dir = ...).", call. = FALSE)
   list(
-    pce  = load_pce(file.path(data_dir, pce_file)),
-    zori = read_zillow_metro(file.path(data_dir, zori_file_name(zori_type, zori_sa))),
-    zhvi = read_zillow_metro(file.path(data_dir, zhvi_file)),
+    pce  = load_pce(paths[1]),
+    zori = read_zillow_metro(paths[2]),
+    zhvi = read_zillow_metro(paths[3]),
     zori_type = zori_type, zori_sa = zori_sa
   )
 }

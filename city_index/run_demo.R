@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # run_demo.R -- builds the demonstration outputs: results for 8 large metros under both methods, sensitivity variants,
 # sanity checks (printed and saved to output/sanity_checks.txt) and charts (output/*.png).
-#   Rscript city_index/run_demo.R            (from anywhere; data files are expected in the parent directory)
+#   Rscript city_index/run_demo.R            (from anywhere; data files are read from the repository's data/ folder)
 suppressPackageStartupMessages({library(dplyr); library(tidyr); library(readr)})
 this_dir <- (function() { fa <- grep("^--file=", commandArgs(FALSE), value = TRUE)
   if (length(fa)) dirname(normalizePath(sub("^--file=", "", fa[1]))) else file.path(getwd(), "city_index") })()
@@ -10,7 +10,7 @@ source(file.path(this_dir, "build_city_index.R"))
 source(file.path(this_dir, "sanity_checks.R"))
 source(file.path(this_dir, "plots.R"))
 
-data_dir <- dirname(this_dir); outdir <- file.path(this_dir, "output"); dir.create(outdir, showWarnings = FALSE)
+data_dir <- default_data_dir(); outdir <- file.path(this_dir, "output"); dir.create(outdir, showWarnings = FALSE)
 options(width = 220, pillar.width = 220, tibble.width = 220)
 log_file <- file.path(outdir, "sanity_checks.txt")
 

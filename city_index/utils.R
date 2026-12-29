@@ -6,7 +6,7 @@ suppressPackageStartupMessages({
 # Percent change over `k` periods (x must already be sorted by time, no gaps in the time axis)
 pct_change <- function(x, k = 1) 100 * (x / dplyr::lag(x, k) - 1)
 
-# "2026M11" -> 2026-11-01 ; Zillow end-of-month dates -> first of month (same convention as shelter_vs_pce.R)
+# "2026M11" -> 2026-11-01 ; Zillow end-of-month dates -> first of month (same convention as data/shelter_vs_pce.R)
 nipa_month_to_date <- function(s) as.Date(paste0(substr(s, 1, 4), "-", substr(s, 6, 7), "-01"))
 eom_to_som         <- function(d) lubridate::floor_date(as.Date(d), "month")
 as_month <- function(d) {   # "2015-01" or a Date -> first of that month
@@ -25,6 +25,11 @@ ci_dir <- function() {
   if (!is.null(of)) return(dirname(normalizePath(of)))
   file.path(getwd(), "city_index")
 }
+
+# Folder holding the input data files: <repository root>/data (the repository root is the parent of city_index/).
+# Override with the `data_dir` argument of build_city_index(), `--data-dir` on the command line, or
+# options(city_index.data_dir = "/path/to/data").
+default_data_dir <- function() getOption("city_index.data_dir", file.path(dirname(ci_dir()), "data"))
 
 # ---- flexible city matching --------------------------------------------------------------
 # Normalise "New York, NY" / "new york ny" / "New York-Newark" -> lower-case alphanumerics and single spaces

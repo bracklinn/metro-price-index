@@ -62,7 +62,8 @@ index_for_city <- function(dates, pi_m, base_date, label) {
 #'   contemporaneous). BEA shelter prices trail Zillow by roughly a year (see sanity check 7), so 12 is a sensible alternative;
 #'   the first `local_lag` months of the index are then lost.
 #' @param reg_start,reg_end,reg_spec,reg_pool,include_lag,hac_lag Method B settings (see method_b.R).
-#' @param data_dir folder with pce.xlsx and Zillow files (default: parent of city_index/).
+#' @param data_dir folder with pce.xlsx and the Zillow files (default: the repository's data/ folder, i.e. `../data` relative
+#'   to city_index/; or set options(city_index.data_dir = ...)).
 #' @param inputs optional pre-loaded result of load_inputs() (skips file reading).
 #' @param strict if TRUE any unmatched city is an error (default: warn and drop; error only if none match).
 #' @return a tidy tibble, one row per method x city x month. Attributes: "matches", "coverage", "regression", "settings".
@@ -74,7 +75,7 @@ build_city_index <- function(cities,
                              base_date = "2015-01", start = NULL, end = NULL, max_gap = 3, local_lag = 0,
                              reg_start = "2000-01", reg_end = NULL, reg_spec = c("level", "diff"), reg_pool = TRUE,
                              include_lag = FALSE, hac_lag = 3,
-                             data_dir = getOption("city_index.data_dir", dirname(ci_dir())),
+                             data_dir = default_data_dir(),
                              inputs = NULL, strict = FALSE, verbose = TRUE) {
   methods <- resolve_methods(method)
   if (length(local_lag) != 1 || is.na(local_lag) || local_lag < 0 || local_lag != round(local_lag)) stop("`local_lag` must be a non-negative integer.")

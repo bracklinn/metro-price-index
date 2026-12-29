@@ -4,12 +4,12 @@ Builds a metro-area inflation index for each Zillow metro as
 
 > **city inflation = national PCE inflation + (how much faster/slower local shelter costs are moving than the nation's, weighted by shelter's importance in PCE)**
 
-Everything is read-only with respect to the input files in the parent directory (`pce.xlsx`, the Zillow csv files, `fredgraph.csv`, `NewTenantRentIndex2025q1.xlsx`). All new files live in `city_index/`.
+Everything is read-only with respect to the input files in the repository's `data/` folder (`pce.xlsx`, the Zillow csv files, `fredgraph.csv`, `NewTenantRentIndex2025q1.xlsx`; override the location with `data_dir`, `--data-dir` or `options(city_index.data_dir = ...)`). All new files live in `city_index/`.
 
 ## Quick start
 
 ```r
-source("city_index/build_city_index.R")          # from /mfa/res-m1bnw00/dino/zillow-test
+source("city_index/build_city_index.R")          # from the repository root (the folder containing city_index/ and data/)
 out <- build_city_index(c("New York", "Houston", "San Francisco, CA"), method = "both")
 out |> dplyr::filter(date == max(date)) |> dplyr::select(method, city, pce_infl_12m, city_infl_12m, adj_12m)
 attr(out, "regression")$coefs        # Method B regression table

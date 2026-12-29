@@ -32,7 +32,7 @@ Usage: Rscript run_city_index.R --cities \"City1; City2; ...\" [options]
   --separate           Method B: separate betas for tenant rent and owner-occupied (default: one pooled shelter beta)
   --include-lag        Method B: carry the lagged-dependent-variable term into the city gap (default: off)
   --strict             error if any city cannot be matched
-  --data-dir PATH      folder with pce.xlsx and the Zillow files (default: parent of city_index/)
+  --data-dir PATH      folder with pce.xlsx and the Zillow files (default: the repository's data/ folder)
   --out PATH           CSV to write (default: city_index/output/city_index_cli.csv)
   --quiet              suppress progress messages
   --help
@@ -60,7 +60,7 @@ res <- build_city_index(
   start = get("start"), end = get("end"), max_gap = as.numeric(get("max-gap", 3)), local_lag = as.numeric(get("local-lag", 0)),
   reg_start = get("reg-start", "2000-01"), reg_end = get("reg-end"), reg_spec = get("reg-spec", "level"),
   reg_pool = is.null(opt$separate), include_lag = !is.null(opt[["include-lag"]]),
-  data_dir = get("data-dir", dirname(this_dir)), strict = !is.null(opt$strict), verbose = is.null(opt$quiet))
+  data_dir = get("data-dir", default_data_dir()), strict = !is.null(opt$strict), verbose = is.null(opt$quiet))
 
 out_file <- get("out", file.path(this_dir, "output", "city_index_cli.csv"))
 dir.create(dirname(out_file), showWarnings = FALSE, recursive = TRUE)

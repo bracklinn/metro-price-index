@@ -37,7 +37,7 @@ Everything uses the Python standard library (Python 3.9+; 3.13 here). `pytest` i
 
 ```bash
 # --- paths: adjust SCRAPER_CODE to where the menu_scraper/ folder lives ---------------------------------------
-export SCRAPER_CODE=/mfa/res-m1bnw00/dino/zillow-test/menu_scraper
+export SCRAPER_CODE=/mfa/res-m1bnw00/dino/metro-price-index/menu_scraper
 
 # Keep everything you download in its OWN new, empty directory, separate from the code:
 export WORKDIR=$HOME/mcd_work
